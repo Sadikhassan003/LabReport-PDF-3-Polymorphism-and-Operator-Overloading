@@ -1,0 +1,29 @@
+#include <iostream>
+using namespace std;
+
+class Employee {
+public:
+    virtual ~Employee() = default;
+    virtual void displayResponsibilities() const { cout << "General university duties.\n"; }
+};
+
+class Teacher : public Employee {
+public:
+    void displayResponsibilities() const override { cout << "Teacher: Lectures, grading, research.\n"; }
+};
+
+class AdministrativeOfficer : public Employee {
+public:
+    void displayResponsibilities() const override { cout << "Admin Officer: Admissions, records, budgets.\n"; }
+};
+
+int main() {
+    Employee* emp = new Teacher();
+    emp->displayResponsibilities();
+    delete emp;
+
+    emp = new AdministrativeOfficer();
+    emp->displayResponsibilities();
+    delete emp;
+    return 0;
+}
