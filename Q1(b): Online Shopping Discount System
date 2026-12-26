@@ -1,0 +1,19 @@
+#include <iostream>
+using namespace std;
+
+class DiscountCalculator {
+public:
+    double calculateDiscount(double price) const { return price * 0.05; }
+    double calculateDiscount(double price, double percent) const { return price * (percent / 100.0); }
+    double calculateDiscount(double price, double percent, double coupon) const {
+        return (price * (percent / 100.0)) + coupon;
+    }
+};
+
+int main() {
+    DiscountCalculator dc;
+    cout << "Base: " << dc.calculateDiscount(1000.0) << "\n";
+    cout << "15%: " << dc.calculateDiscount(1000.0, 15.0) << "\n";
+    cout << "15% + $50: " << dc.calculateDiscount(1000.0, 15.0, 50.0) << "\n";
+    return 0;
+}
