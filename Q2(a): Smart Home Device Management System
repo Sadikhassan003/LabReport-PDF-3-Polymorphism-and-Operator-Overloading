@@ -1,0 +1,29 @@
+#include <iostream>
+using namespace std;
+
+class SmartDevice {
+public:
+    virtual ~SmartDevice() = default;
+    virtual void turnon() const { cout << "Turning on smart device.\n"; }
+};
+
+class SmartLight : public SmartDevice {
+public:
+    void turnon() const override { cout << "SmartLight turned on (warm white).\n"; }
+};
+
+class SmartFan : public SmartDevice {
+public:
+    void turnon() const override { cout << "SmartFan turned on (speed 2).\n"; }
+};
+
+int main() {
+    SmartDevice* dev = new SmartLight();
+    dev->turnon();
+    delete dev;
+
+    dev = new SmartFan();
+    dev->turnon();
+    delete dev;
+    return 0;
+}
