@@ -1,0 +1,19 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Student {
+private:
+    string studentName;
+    double cgpa;
+public:
+    Student(string name, double g) : studentName(move(name)), cgpa(g) {}
+    bool operator>(const Student& other) const { return cgpa > other.cgpa; }
+    string getName() const { return studentName; }
+};
+
+int main() {
+    Student s1("Nabil", 3.72), s2("Mim", 3.91);
+    cout << "Higher CGPA: " << (s1 > s2 ? s1.getName() : s2.getName()) << "\n";
+    return 0;
+}
