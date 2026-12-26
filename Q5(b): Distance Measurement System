@@ -1,0 +1,21 @@
+#include <iostream>
+using namespace std;
+
+class Distance {
+private:
+    int feet;
+    int inches;
+public:
+    Distance(int f = 0, int i = 0) : feet(f), inches(i) {}
+    friend bool operator<(const Distance& a, const Distance& b);
+};
+
+bool operator<(const Distance& a, const Distance& b) {
+    return (a.feet * 12 + a.inches) < (b.feet * 12 + b.inches);
+}
+
+int main() {
+    Distance d1(5, 8), d2(6, 1);
+    cout << (d1 < d2 ? "d1 is shorter.\n" : "d2 is shorter (or equal).\n");
+    return 0;
+}
