@@ -1,0 +1,20 @@
+#include <iostream>
+using namespace std;
+
+class BankAccount {
+private:
+    double balance;
+public:
+    explicit BankAccount(double b = 0.0) : balance(b) {}
+    BankAccount operator+(const BankAccount& other) const {
+        return BankAccount(balance + other.balance);
+    }
+    double getBalance() const { return balance; }
+};
+
+int main() {
+    BankAccount a1(1200.0), a2(850.0);
+    BankAccount total = a1 + a2;
+    cout << "Combined balance: " << total.getBalance() << "\n";
+    return 0;
+}
