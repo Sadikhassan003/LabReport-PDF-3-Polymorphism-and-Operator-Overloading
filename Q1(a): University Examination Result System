@@ -1,0 +1,17 @@
+#include <iostream>
+using namespace std;
+
+class ResultCalculator {
+public:
+    int calculateTotal(int m1, int m2) const { return m1 + m2; }
+    int calculateTotal(int m1, int m2, int m3) const { return m1 + m2 + m3; }
+    double calculateTotal(double m1, double m2) const { return m1 + m2; }
+};
+
+int main() {
+    ResultCalculator calc;
+    cout << "2 ints: " << calc.calculateTotal(80, 90) << "\n";
+    cout << "3 ints: " << calc.calculateTotal(75, 85, 92) << "\n";
+    cout << "2 doubles: " << calc.calculateTotal(84.5, 91.25) << "\n";
+    return 0;
+}
