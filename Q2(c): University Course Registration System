@@ -1,0 +1,34 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class RegistrationProcessor {
+public:
+    // Compile-time polymorphism (early binding)
+    void registerStudent(int studentId) const {
+        cout << "[Early binding] Registered ID " << studentId << " (default track).\n";
+    }
+    void registerStudent(int studentId, const string& courseCode) const {
+        cout << "[Early binding] Registered ID " << studentId << " in " << courseCode << ".\n";
+    }
+
+    virtual ~RegistrationProcessor() = default;
+    // Run-time polymorphism (late binding)
+    virtual void approveRegistration() const { cout << "[Late binding] Standard approval.\n"; }
+};
+
+class CSDepartmentRegistration : public RegistrationProcessor {
+public:
+    void approveRegistration() const override { cout << "[Late binding] CS dept prerequisite check passed.\n"; }
+};
+
+int main() {
+    RegistrationProcessor proc;
+    proc.registerStudent(101);
+    proc.registerStudent(101, "CSE301");
+
+    RegistrationProcessor* ptr = new CSDepartmentRegistration();
+    ptr->approveRegistration();
+    delete ptr;
+    return 0;
+}
