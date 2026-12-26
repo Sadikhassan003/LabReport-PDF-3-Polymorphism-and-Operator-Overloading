@@ -1,0 +1,29 @@
+#include <iostream>
+using namespace std;
+
+class Vehicle {
+public:
+    virtual ~Vehicle() = default;
+    virtual double calculateRent(int days) const = 0;
+};
+
+class Car : public Vehicle {
+public:
+    double calculateRent(int days) const override { return days * 60.0; }
+};
+
+class Motorcycle : public Vehicle {
+public:
+    double calculateRent(int days) const override { return days * 25.0; }
+};
+
+int main() {
+    Vehicle* v = new Car();
+    cout << "Car rent (3 days): " << v->calculateRent(3) << "\n";
+    delete v;
+
+    v = new Motorcycle();
+    cout << "Motorcycle rent (3 days): " << v->calculateRent(3) << "\n";
+    delete v;
+    return 0;
+}
