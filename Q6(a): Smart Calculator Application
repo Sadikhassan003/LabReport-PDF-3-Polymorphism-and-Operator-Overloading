@@ -1,0 +1,25 @@
+#include <iostream>
+using namespace std;
+
+class Number {
+private:
+    int value;
+public:
+    explicit Number(int v = 0) : value(v) {}
+    int getValue() const { return value; }
+    friend Number operator+(const Number& n, int rhs);
+    friend Number operator-(int lhs, const Number& n);
+};
+
+Number operator+(const Number& n, int rhs) { return Number(n.value + rhs); }
+Number operator-(int lhs, const Number& n) { return Number(lhs - n.value); }
+
+int main() {
+    Number obj1(50), obj2(30);
+    Number r1 = obj2 + 100;
+    Number r2 = 200 - obj2;
+    cout << "obj2 + 100 = " << r1.getValue() << "\n";
+    cout << "200 - obj2 = " << r2.getValue() << "\n";
+    (void)obj1;
+    return 0;
+}
