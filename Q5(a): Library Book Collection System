@@ -1,0 +1,28 @@
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+class BookCollection {
+private:
+    int ids[10];
+public:
+    BookCollection() {
+        for (int& id : ids) id = 0;
+    }
+    int& operator[](int index) {
+        if (index < 0 || index >= 10) throw out_of_range("Index out of bounds.");
+        return ids[index];
+    }
+    const int& operator[](int index) const {
+        if (index < 0 || index >= 10) throw out_of_range("Index out of bounds.");
+        return ids[index];
+    }
+};
+
+int main() {
+    BookCollection books;
+    books[0] = 1001;
+    books[3] = 1045;
+    cout << "books[0]=" << books[0] << ", books[3]=" << books[3] << "\n";
+    return 0;
+}
