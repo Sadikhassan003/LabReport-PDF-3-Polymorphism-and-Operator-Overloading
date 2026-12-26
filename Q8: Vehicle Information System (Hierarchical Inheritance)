@@ -1,0 +1,35 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Vehicle {
+public:
+    void displayVehicleInfo() const {
+        cout << "Registered commercial/private vehicle.\n";
+    }
+};
+
+class Car : public Vehicle {
+public:
+    void carInfo(const string& brand, int doors) const {
+        cout << "Car Brand: " << brand << ", Doors: " << doors << "\n";
+    }
+};
+
+class Bus : public Vehicle {
+public:
+    void busInfo(const string& routeNo, int capacity) const {
+        cout << "Bus Route: " << routeNo << ", Capacity: " << capacity << "\n";
+    }
+};
+
+int main() {
+    Car c;
+    c.displayVehicleInfo();
+    c.carInfo("Toyota", 4);
+
+    Bus b;
+    b.displayVehicleInfo();
+    b.busInfo("R-12", 52);
+    return 0;
+}
